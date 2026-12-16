@@ -6,6 +6,6 @@
   "scripts": {
     "dev": "node tools/serve.js 8080",
     "start": "node tools/serve.js 8080",
-    "build": "python tools/build.py"
+    "build": "python tools/build.py && python tools/make_public.py"
   }
 }
