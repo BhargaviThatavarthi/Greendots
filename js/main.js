@@ -6,41 +6,6 @@
   var EMAIL = "w2.krishnarealtors@gmail.com";
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- Logo intro: the logo starts in the middle of the screen and
-  //            glides to its place in the header while the cover fades ----------
-  (function () {
-    var root = document.documentElement;
-    if (!root.classList.contains("logo-intro")) return;
-    var logo = document.querySelector(".site-header .brand img");
-    function finish() {
-      root.classList.remove("logo-intro", "logo-intro-out");
-      var f = document.querySelector(".logo-fly"); if (f) f.remove();
-    }
-    if (!logo) { finish(); return; }
-    function run() {
-      var r = logo.getBoundingClientRect();
-      if (!r.width || !r.height) { finish(); return; }
-      var big = Math.min(170, window.innerWidth * .32) / r.height;     // scale in the middle
-      var dx = window.innerWidth / 2 - (r.left + r.width / 2);
-      var dy = window.innerHeight / 2 - (r.top + r.height / 2);
-      var fly = logo.cloneNode(false);
-      fly.className = "logo-fly"; fly.alt = "";
-      fly.style.cssText = "left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
-      document.body.appendChild(fly);
-      var mid = "translate(" + dx + "px," + dy + "px) scale(" + big + ")";
-      var anim = fly.animate([
-        { transform: "translate(" + dx + "px," + dy + "px) scale(" + big * .85 + ")", opacity: 0, offset: 0, easing: "cubic-bezier(.22,1,.36,1)" },
-        { transform: mid, opacity: 1, offset: .25 },
-        { transform: mid, opacity: 1, offset: .35, easing: "cubic-bezier(.6,0,.2,1)" },
-        { transform: "none", opacity: 1, offset: 1 }
-      ], { duration: 1100, fill: "both" });
-      setTimeout(function () { root.classList.add("logo-intro-out"); }, 380);    // cover fades while the logo flies
-      anim.onfinish = finish;
-    }
-    if (logo.complete) run(); else { logo.addEventListener("load", run); logo.addEventListener("error", finish); }
-    setTimeout(finish, 1700);   // safety net: never leave the cover up (the intro itself takes 1.1s)
-  })();
-
   // ---------- Header shadow ----------
   var header = document.querySelector(".site-header");
   function onScroll() { header.classList.toggle("scrolled", window.scrollY > 8); }

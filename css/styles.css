@@ -1090,12 +1090,3 @@ body.lb-open { overflow: hidden; }
 .js .why-points li.reveal::before { transform: scaleY(0); transition: transform .8s cubic-bezier(.22, 1, .36, 1) .25s; }
 .js .why-points li.reveal.visible::before { transform: scaleY(1); }
 @media (prefers-reduced-motion: reduce) { .js .why-points li.reveal::before { transform: none; transition: none; } }
-
-/* ---------- Logo intro (page load): logo starts in the middle, flies to the header ---------- */
-html.logo-intro::after { content: ""; position: fixed; inset: 0; z-index: 9998; background: #fff;
-  transition: opacity .6s cubic-bezier(.22, 1, .36, 1); animation: logo-intro-failsafe 0s 3s forwards; }
-html.logo-intro.logo-intro-out::after { opacity: 0; }
-html.logo-intro .site-header .brand img { opacity: 0; animation: logo-intro-failsafe-show 0s 3s forwards; }
-.logo-fly { position: fixed; z-index: 9999; margin: 0; pointer-events: none; transform-origin: center; will-change: transform, opacity; }
-@keyframes logo-intro-failsafe { to { opacity: 0; visibility: hidden; } }
-@keyframes logo-intro-failsafe-show { to { opacity: 1; } }
