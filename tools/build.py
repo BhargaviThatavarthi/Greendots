@@ -200,7 +200,7 @@ def banner_video(name):
 
 
 # project pages that open with their own video in the banner (same size as the others)
-PROJECT_VIDEOS = {"resort": "greendots-resort", "petrol": "greendots-petrol"}
+PROJECT_VIDEOS = {"resort": "greendots-resort", "petrol": "lawspet-petrol-bunk"}
 
 
 def banner(title, crumb, video=None, extra_class=""):
