@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");if(window.Element&&Element.prototype.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("logo-intro")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GreenDots Construction</title>
   <meta name="description" content="Welcome to GreenDots Construction - We build your dream homes with quality and care." />
@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
-  <link rel="stylesheet" href="css/animations.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/animations.css?v=10" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +54,6 @@
         <a href="#about">About Us</a>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact us</a>
         <a href="#contact" class="btn btn-sm btn-primary">Get a quote</a>
       </nav>
     </div>
@@ -101,7 +100,8 @@
     </div>
 
     <!-- Welcome + services -->
-    <section class="section" id="welcome">
+    <section class="section iso-bg" id="welcome">
+      <canvas class="iso-field" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Welcome</p>
@@ -250,23 +250,37 @@
 
     <section class="section">
       <div class="container">
-        <div class="tabs reveal">
-          <div class="tab-list" role="tablist" aria-label="About GreenDots">
-            <button role="tab" id="tab-why" aria-controls="panel-why" aria-selected="true">Why choose us</button>
-            <button role="tab" id="tab-mission" aria-controls="panel-mission" aria-selected="false" tabindex="-1">Our mission</button>
-            <button role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="false" tabindex="-1">Our vision</button>
+        <div class="pop-wrap" data-popseq>
+          <div class="pop-stage">
+          <article class="pop-card" id="why-card" style="--i:0">
+            <div class="pop-body">
+              <h3><mark class="hl">Why choose us</mark></h3>
+              <p>With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
+            </div>
+          </article>
+          <article class="pop-card" id="mission-card" style="--i:1">
+            <div class="pop-body">
+              <h3><mark class="hl">Our mission</mark></h3>
+              <p>At GreenDots, our mission is to create sustainable, high-quality living spaces that enhance the lives of our residents. We are dedicated to building with integrity, innovation, and a focus on environmental responsibility.</p>
+            </div>
+          </article>
+          <article class="pop-card" id="vision-card" style="--i:2">
+            <div class="pop-body">
+              <h3><mark class="hl">Our vision</mark></h3>
+              <p>Our vision at GreenDots is to be a leader in the construction industry, setting new standards for quality and sustainability. We aspire to build communities that inspire and endure, leaving a positive legacy for future generations.</p>
+            </div>
+          </article>
           </div>
-          <div class="tab-panel" role="tabpanel" id="panel-why" aria-labelledby="tab-why">
-            <img src="images/projects/rainbow-nagar-night.jpg" alt="Rainbow Nagar Apartment at night" loading="lazy" />
-            <p>With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-mission" aria-labelledby="tab-mission" hidden>
-            <img src="images/projects/resort-roof-plan.jpg" alt="Resort roof plan" loading="lazy" />
-            <p>At GreenDots, our mission is to create sustainable, high-quality living spaces that enhance the lives of our residents. We are dedicated to building with integrity, innovation, and a focus on environmental responsibility.</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-vision" aria-labelledby="tab-vision" hidden>
-            <img src="images/projects/rainbow-nagar-night.jpg" alt="Rainbow Nagar Apartment" loading="lazy" />
-            <p>Our vision at GreenDots is to be a leader in the construction industry, setting new standards for quality and sustainability. We aspire to build communities that inspire and endure, leaving a positive legacy for future generations.</p>
+          <div class="pop-nav" aria-label="Why choose us, our mission and our vision">
+            <button type="button" class="pop-tab" data-go="0" aria-controls="why-card" aria-pressed="true">
+              <span class="pop-tab-num">01</span><span class="pop-tab-label">Why choose us</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="pop-tab" data-go="1" aria-controls="mission-card" aria-pressed="false">
+              <span class="pop-tab-num">02</span><span class="pop-tab-label">Our mission</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="pop-tab" data-go="2" aria-controls="vision-card" aria-pressed="false">
+              <span class="pop-tab-num">03</span><span class="pop-tab-label">Our vision</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -463,35 +477,47 @@
           <h2>GreenDots Services</h2>
           <p>At GreenDots, we offer a comprehensive range of construction and design services tailored to meet diverse project needs.</p>
         </div>
-        <div class="cards cards-2">
-          <article class="card card-photo reveal">
-            <img class="card-img" src="images/services/joint-venture.jpg" alt="Joint Venture" loading="lazy" />
+        <div class="cards cards-4 svc-grid" data-svc>
+          <article class="card card-photo svc-card reveal" style="--i:0">
+            <div class="svc-media">
+              <img class="card-img" src="images/services/joint-venture.jpg" alt="Joint Venture" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">01</span>
+            </div>
             <div class="card-body">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 12h8M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M8 12h8M7 7l-4 5 4 5M17 7l4 5-4 5"/></svg></div>
               <h3>JV Construction</h3>
               <p>GreenDots partners with leading firms to execute Joint Venture (JV) Construction projects, combining expertise and resources to deliver high-quality builds that meet shared objectives. Our collaborative approach ensures seamless execution.</p>
             </div>
           </article>
-          <article class="card card-photo reveal">
-            <img class="card-img" src="images/services/turnkey-contract.jpg" alt="Turnkey contract construction" loading="lazy" />
+          <article class="card card-photo svc-card reveal" style="--i:1">
+            <div class="svc-media">
+              <img class="card-img" src="images/services/turnkey-contract.jpg" alt="Turnkey contract construction" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">02</span>
+            </div>
             <div class="card-body">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 4h16v16H4zM4 10h16M10 10v10"/></svg></div>
               <h3>Turnkey Construction</h3>
               <p>With our Turnkey Construction services, we manage the entire project lifecycle, from design to delivery, providing a hassle-free, ready-to-use solution. We handle every detail, ensuring your project is completed on time and within budget.</p>
             </div>
           </article>
-          <article class="card card-photo reveal">
-            <img class="card-img" src="images/services/interior.jpg" alt="Modern interior" loading="lazy" />
+          <article class="card card-photo svc-card reveal" style="--i:2">
+            <div class="svc-media">
+              <img class="card-img" src="images/services/interior.jpg" alt="Modern interior" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">03</span>
+            </div>
             <div class="card-body">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18v-5a3 3 0 013-3h10a3 3 0 013 3v5M2 18h20M6 18v2M18 18v2M7 10V6h10v4"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4 18v-5a3 3 0 013-3h10a3 3 0 013 3v5M2 18h20M6 18v2M18 18v2M7 10V6h10v4"/></svg></div>
               <h3>Interior Designs</h3>
               <p>Our Interior Design services focus on creating functional and visually stunning spaces that reflect your vision. Whether it's residential or commercial, we blend creativity with practicality to enhance every corner of your environment.</p>
             </div>
           </article>
-          <article class="card card-photo reveal">
-            <img class="card-img" src="images/services/renovation.jpg" alt="Kitchen renovation" loading="lazy" />
+          <article class="card card-photo svc-card reveal" style="--i:3">
+            <div class="svc-media">
+              <img class="card-img" src="images/services/renovation.jpg" alt="Kitchen renovation" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">04</span>
+            </div>
             <div class="card-body">
-              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3M17 4v6M4 20l9-9M3 14l7 7"/></svg></div>
+              <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M14 7l3-3 3 3-3 3M17 4v6M4 20l9-9M3 14l7 7"/></svg></div>
               <h3>Renovations</h3>
               <p>GreenDots specializes in Renovations that revitalize and transform existing spaces, ensuring they meet modern standards and aesthetics. We provide tailored solutions to upgrade your property while maintaining its unique character.</p>
             </div>
@@ -502,24 +528,90 @@
     </div>
     <!-- Projects -->
     <div id="projects" class="anchor-block">
-    <section class="section section-tint" id="feature-works">
+    <section class="section section-tint dot-bg" id="feature-works">
+      <canvas class="dot-field" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Our work</p>
           <h2>Feature works</h2>
-          <p>Tap any picture to enlarge it.</p>
+          <p>Showcasing our projects across every discipline. Tap any image to enlarge.</p>
         </div>
-        <div class="reveal">
-          <div class="gallery gallery-feature" data-gallery="feature">
-            <button type="button"><img src="images/projects/resort-entrance.jpg" alt="Construction: Resort entrance" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/resort-aerial.jpg" alt="Construction: Resort aerial view" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/rainbow-nagar-day.jpg" alt="Construction: Rainbow Nagar Apartment, day view" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/rainbow-nagar-night.jpg" alt="Construction: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+      </div>
+
+      <div class="fw-showcase reveal" data-fw>
+        <div class="fw-stage" role="region" aria-roledescription="carousel" aria-label="Feature works by category">
+          <!-- Intro fanned Polaroid cards (only the 4 original Feature Works images) -->
+          <div class="fw-intro" aria-hidden="true">
+            <span class="fw-intro-word">Feature Works</span>
+            <div class="fw-fan">
+              <figure class="fw-polaroid" style="--r:-12deg;--tx:-34%;--ty:4%;--d:.05s"><img src="images/projects/resort-entrance.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid" style="--r:10deg;--tx:34%;--ty:6%;--d:.12s"><img src="images/projects/resort-aerial.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid" style="--r:-5deg;--tx:-12%;--ty:-4%;--d:.18s"><img src="images/projects/rainbow-nagar-day.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid fw-polaroid-lead" style="--r:3deg;--tx:6%;--ty:0%;--d:.26s"><img src="images/projects/rainbow-nagar-night.jpg" alt="" /></figure>
+            </div>
+          </div>
+
+          <!-- Full-bleed category slides (ONLY the exact matching images from greendots.in) -->
+          <div class="fw-photos">
+            <div class="fw-photo is-active" data-fw-slide="0">
+              <div class="fw-cards" data-count="4" data-gallery="fw-all">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Building, Construction &amp; Renovate: Resort entrance" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/resort-aerial.jpg" alt="Construction: Resort aerial view" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-day.jpg" alt="Renovate: Rainbow Nagar Apartment, day view" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Interior Design, Building &amp; Construction: Rainbow Nagar Apartment, evening view" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="1">
+              <div class="fw-cards" data-count="1" data-gallery="fw-interior">
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Interior Design: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="2">
+              <div class="fw-cards" data-count="2" data-gallery="fw-building">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Building: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Building: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="3">
+              <div class="fw-cards" data-count="3" data-gallery="fw-construction">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Construction: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/resort-aerial.jpg" alt="Construction: Resort aerial view" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Construction: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="4">
+              <div class="fw-cards" data-count="2" data-gallery="fw-renovate">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Renovate: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-day.jpg" alt="Renovate: Rainbow Nagar Apartment, day view" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical fluted-glass curtain overlay -->
+          <div class="fw-flutes" aria-hidden="true"></div>
+          <div class="fw-scrim" aria-hidden="true"></div>
+
+          <!-- Right vertical elevator pill indicator -->
+          <div class="fw-elevator" aria-label="Category quick selector">
+            <button type="button" class="fw-elv is-active" data-fw-idx="0" aria-label="All Projects" title="All Projects"><span>01</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="1" aria-label="Interior Design" title="Interior Design"><span>02</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="2" aria-label="Building" title="Building"><span>03</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="3" aria-label="Construction" title="Construction"><span>04</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="4" aria-label="Renovate" title="Renovate"><span>05</span></button>
+          </div>
+
+          <!-- Bottom-left masked display title + subtitle -->
+          <div class="fw-caption" aria-live="polite">
+            <span class="fw-kicker"><span class="fw-kicker-text">01 · 4 Projects</span></span>
+            <h3 class="fw-title"><span class="fw-title-text">All Projects</span></h3>
+            <p class="fw-sub"><span class="fw-sub-text">Complete portfolio across residences, resorts, interiors &amp; renovations.</span></p>
           </div>
         </div>
+      </div>
 
+      <div class="container">
         <div class="projects">
-          <a class="project reveal" href="#rainbow">
+          <a class="project reveal" href="rainbow-site.html">
             <div class="project-img">
               <img src="images/projects/rainbow-nagar-front.jpg" alt="Rainbow Nagar Apartment" loading="lazy" />
               <span class="tag">Apartments Building</span>
@@ -527,10 +619,9 @@
             <div class="project-body">
               <h3>Rainbow Nagar Apartment</h3>
               <p>Rainbow Nagar, Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
-          <a class="project reveal" href="#resort">
+          <a class="project reveal" href="resort.html">
             <div class="project-img">
               <img src="images/projects/resort-aerial.jpg" alt="Resort" loading="lazy" />
               <span class="tag">Resort Building</span>
@@ -538,10 +629,9 @@
             <div class="project-body">
               <h3>Resort</h3>
               <p>Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
-          <a class="project reveal" href="#petrol">
+          <a class="project reveal" href="petrolbunk.html">
             <div class="project-img project-img-contain">
               <img src="images/projects/petrol-bunk.jpg" alt="Lawspet Petrol Bunk, coming soon" loading="lazy" />
               <span class="tag">Petrol Bunk</span>
@@ -549,191 +639,12 @@
             <div class="project-body">
               <h3>Lawspet Petrol Bunk</h3>
               <p>Lawspet, Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
         </div>
       </div>
     </section>
 
-    </div>
-    <div id="rainbow" class="anchor-block">
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Project Details</p>
-          <h2>Rainbow Nagar Apartment</h2>
-        </div>
-        <div class="details">
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
-            <span>Project Name</span>
-            <strong>Apartments Building</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg></div>
-            <span>Client Details</span>
-            <strong>Private party</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3"/></svg></div>
-            <span>Project Duration</span>
-            <strong>18 Months</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11a2 2 0 100-4 2 2 0 000 4z"/></svg></div>
-            <span>Location</span>
-            <strong>Rainbow Nagar, Puducherry</strong>
-          </div>
-        </div>
-        <div class="project-detail reveal">
-          <div>
-            <h3>Project Description</h3>
-            <p>This 18-month apartment building project is located in the vibrant neighborhood of Rainbow Nagar, Puducherry. Designed to offer modern living spaces, the apartments are built with high-quality materials and attention to detail. The project caters to a private client, aiming to create comfortable, spacious homes with excellent amenities.</p>
-            <p>Once completed, the development will enhance the area’s residential appeal, providing a premium lifestyle experience.</p>
-          </div>
-          <div class="gallery gallery-lead" data-gallery="rainbow">
-            <button type="button"><img src="images/projects/rainbow-nagar-hero.jpg" alt="Rainbow Nagar Apartment" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/rainbow-nagar-front.jpg" alt="Rainbow Nagar Apartment - front elevation" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/rainbow-nagar-day.jpg" alt="Rainbow Nagar Apartment - day view" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/rainbow-nagar-night.jpg" alt="Rainbow Nagar Apartment - evening view" loading="lazy" /></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="progress">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Rainbow Nagar Apartment</p>
-          <h2>Site Construction Phase</h2>
-          <p>Tap any photo to enlarge it.</p>
-        </div>
-        <ol class="timeline">
-          <li class="reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">January 2025</span>
-              <h3>Foundation of a building</h3>
-              <p>Greendots completes the plinth level to establish a strong foundation, ensuring stability and load-bearing capacity for the structure.</p>
-              <span class="status">Status: Completed</span>
-            </div>
-            <div class="gallery" data-gallery="foundation">
-            <button type="button"><img src="images/journey/foundation-5.jpg" alt="Foundation of a building - Image 1" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/foundation-3.jpg" alt="Foundation of a building - Image 2" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/foundation-4.jpg" alt="Foundation of a building - Image 3" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/foundation-2.jpg" alt="Foundation of a building - Image 4" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/foundation-1.jpg" alt="Foundation of a building - Image 5" loading="lazy" /></button>
-          </div>
-          </li>
-          <li class="reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">August 2024</span>
-              <h3>Borewell Drilling Process</h3>
-              <p>Greendots starts borewell drilling to ensure a reliable, sustainable water source for the construction site.</p>
-              <span class="status">Status: Completed</span>
-            </div>
-            <div class="gallery" data-gallery="borewell">
-            <button type="button"><img src="images/journey/borewell-1.jpg" alt="Borewell Drilling Process - Image 1" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/borewell-2.jpg" alt="Borewell Drilling Process - Image 2" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/borewell-3.jpg" alt="Borewell Drilling Process - Image 3" loading="lazy" /></button>
-          </div>
-          </li>
-          <li class="reveal">
-            <div class="timeline-meta">
-              <span class="timeline-date">August 2024</span>
-              <h3>Bhoomi Pooja</h3>
-              <p>Bhoomi Pooja at Greendots marks the start of a new project, seeking blessings for success.</p>
-              <span class="status">Status: Completed</span>
-            </div>
-            <div class="gallery" data-gallery="pooja">
-            <button type="button"><img src="images/journey/bhoomi-pooja-3.jpg" alt="Bhoomi Pooja - Image 1" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/bhoomi-pooja-4.jpg" alt="Bhoomi Pooja - Image 2" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/bhoomi-pooja-1.jpg" alt="Bhoomi Pooja - Image 3" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/bhoomi-pooja-2.jpg" alt="Bhoomi Pooja - Image 4" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/bhoomi-pooja-5.jpg" alt="Bhoomi Pooja - Image 5" loading="lazy" /></button>
-            <button type="button"><img src="images/journey/bhoomi-pooja-6.jpg" alt="Bhoomi Pooja - Image 6" loading="lazy" /></button>
-          </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-    </div>
-    <div id="resort" class="anchor-block">
-
-    <section class="section section-tint">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Project Details</p>
-          <h2>Resort</h2>
-        </div>
-        <div class="details">
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
-            <span>Project Name</span>
-            <strong>Resort Building</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg></div>
-            <span>Client Details</span>
-            <strong>Private party</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3"/></svg></div>
-            <span>Project Duration</span>
-            <strong>18 Months</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11a2 2 0 100-4 2 2 0 000 4z"/></svg></div>
-            <span>Location</span>
-            <strong>Puducherry</strong>
-          </div>
-        </div>
-        <div class="reveal">
-          <div class="gallery gallery-lead" data-gallery="resort">
-            <button type="button"><img src="images/projects/resort-entrance.jpg" alt="Resort - entrance" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/resort-aerial.jpg" alt="Resort - aerial view" loading="lazy" /></button>
-            <button type="button"><img src="images/projects/resort-roof-plan.jpg" alt="Resort - roof plan" loading="lazy" /></button>
-          </div>
-        </div>
-      </div>
-    </section>
-    </div>
-    <div id="petrol" class="anchor-block">
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Project Details</p>
-          <h2>Lawspet Petrol Bunk</h2>
-        </div>
-        <div class="details">
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
-            <span>Project Name</span>
-            <strong>Petrol Bunk</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0"/></svg></div>
-            <span>Client Details</span>
-            <strong>Private party</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 3"/></svg></div>
-            <span>Project Duration</span>
-            <strong>18 Months</strong>
-          </div>
-          <div class="detail reveal">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12zM12 11a2 2 0 100-4 2 2 0 000 4z"/></svg></div>
-            <span>Location</span>
-            <strong>Lawspet, Puducherry</strong>
-          </div>
-        </div>
-        <div class="coming-soon reveal">
-          <img src="images/projects/petrol-bunk.jpg" alt="Lawspet Petrol Bunk - coming soon" loading="lazy" />
-        </div>
-      </div>
-    </section>
     </div>
     <!-- Why choose us -->
     <section class="section section-dark" id="why">
@@ -745,9 +656,9 @@
             <p>At GreenDots, we bring decades of experience and a commitment to quality in every project. Our focus on innovative design, timely delivery, and exceptional craftsmanship ensures that your vision becomes a reality. With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
           </div>
           <ol class="why-points">
-            <li class="reveal"><span>1</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div><strong>We Are Good</strong></li>
-            <li class="reveal"><span>2</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1z"/></svg></div><strong>24/7 Support</strong></li>
-            <li class="reveal"><span>3</span><div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 13.5L7 21l5-3 5 3-1.5-7.5"/></svg></div><strong>Awards Winning</strong></li>
+            <li class="reveal"><strong>We Are Good</strong></li>
+            <li class="reveal"><strong>24/7 Support</strong></li>
+            <li class="reveal"><strong>Awards Winning</strong></li>
           </ol>
         </div>
         <ul class="steps">
@@ -809,7 +720,7 @@
           </div>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Enter your message here"></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Enter your message here"></textarea>
           </div>
           <div class="form-actions">
             <button type="submit" value="whatsapp" class="btn btn-primary">SEND ME</button>
@@ -828,11 +739,6 @@
             <li><strong>WhatsApp</strong><a href="https://wa.me/919884343988" target="_blank" rel="noopener">Chat with us</a></li>
           </ul>
         </div>
-      </div>
-      <div class="container">
-        <iframe class="map reveal" title="GreenDots Construction on Google Maps"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15613.70725663606!2d79.79137569665907!3d11.94492343958133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53616d0df2d9e5%3A0x3e6ab8d7eef38555!2sVignesh%20Nissan!5e0!3m2!1sen!2sin!4v1722862891926!5m2!1sen!2sin"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </section>
     </div>
@@ -864,8 +770,14 @@
         <a href="#about">The Company</a>
         <a href="#verticals">Our verticals</a>
         <a href="#services">Services</a>
-        <a href="#rainbow">Rainbow Nagar Apartment</a>
+        <a href="rainbow-site.html">Rainbow Nagar Apartment</a>
         <a href="#contact">Contact us</a>
+      </div>
+      <div class="footer-map">
+        <h3>Find us</h3>
+        <iframe class="map" title="GreenDots Construction on Google Maps"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15613.70725663606!2d79.79137569665907!3d11.94492343958133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53616d0df2d9e5%3A0x3e6ab8d7eef38555!2sVignesh%20Nissan!5e0!3m2!1sen!2sin!4v1722862891926!5m2!1sen!2sin"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
     <div class="container footer-bottom">
@@ -884,7 +796,7 @@
     <button type="button" class="lb-next" aria-label="Next photo">›</button>
   </div>
 
-  <script src="js/animations.js?v=6" defer></script>
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/animations.js?v=7" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>

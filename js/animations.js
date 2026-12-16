@@ -175,21 +175,4 @@
     });
     el.addEventListener("pointerleave", function () { el.style.transform = ""; });
   });
-
-  // ---------- 10. "View" cursor badge over photos ----------
-  var badge = document.createElement("div");
-  badge.className = "cursor-badge";
-  badge.setAttribute("aria-hidden", "true");
-  badge.textContent = "View";
-  document.body.appendChild(badge);
-  window.addEventListener("pointermove", function (e) {
-    badge.style.setProperty("--cx", e.clientX + "px");
-    badge.style.setProperty("--cy", e.clientY + "px");
-  }, { passive: true });
-  document.querySelectorAll("button.project, .gallery button").forEach(function (el) {
-    el.classList.add("has-badge");
-    el.addEventListener("pointerenter", function () { badge.classList.add("on"); });
-    el.addEventListener("pointerleave", function () { badge.classList.remove("on"); });
-    el.addEventListener("click", function () { badge.classList.remove("on"); });
-  });
 })();

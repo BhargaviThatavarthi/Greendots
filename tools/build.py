@@ -54,7 +54,7 @@ def head(title, description, path, preload=None):
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>document.documentElement.classList.add("js");if(window.Element&&Element.prototype.animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("logo-intro")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content="{description}" />
@@ -69,8 +69,8 @@ def head(title, description, path, preload=None):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
-  <link rel="stylesheet" href="css/animations.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <link rel="stylesheet" href="css/animations.css?v=10" />
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -115,7 +115,6 @@ def header(active):
         <a href="#about">About Us</a>
         <a href="#services">Services</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact us</a>
         <a href="#contact" class="btn btn-sm btn-primary">Get a quote</a>
       </nav>
     </div>
@@ -156,6 +155,12 @@ FOOTER = f'''  </main>
         <a href="rainbow-site.html">Rainbow Nagar Apartment</a>
         <a href="contact.html">Contact us</a>
       </div>
+      <div class="footer-map">
+        <h3>Find us</h3>
+        <iframe class="map" title="GreenDots Construction on Google Maps"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15613.70725663606!2d79.79137569665907!3d11.94492343958133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53616d0df2d9e5%3A0x3e6ab8d7eef38555!2sVignesh%20Nissan!5e0!3m2!1sen!2sin!4v1722862891926!5m2!1sen!2sin"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </div>
     <div class="container footer-bottom">
       <span>Copyright © Vignesh Groups</span>
@@ -173,8 +178,8 @@ FOOTER = f'''  </main>
     <button type="button" class="lb-next" aria-label="Next photo">›</button>
   </div>
 
-  <script src="js/animations.js?v=6" defer></script>
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/animations.js?v=7" defer></script>
+  <script src="js/main.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -186,9 +191,21 @@ VIDEO = '''<video class="hero-bg" autoplay muted loop playsinline preload="auto"
       <div class="hero-shade" aria-hidden="true"></div>'''
 
 
-def banner(title, crumb):
-    return f'''    <section class="page-banner hero-video">
-      {VIDEO}
+def banner_video(name):
+    return f'''<video class="hero-bg" autoplay muted loop playsinline preload="auto"
+        poster="video/{name}-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="video/{name}.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-shade" aria-hidden="true"></div>'''
+
+
+# project pages that open with their own video in the banner (same size as the others)
+PROJECT_VIDEOS = {"resort": "greendots-resort", "petrol": "greendots-petrol"}
+
+
+def banner(title, crumb, video=None, extra_class=""):
+    return f'''    <section class="page-banner hero-video{extra_class}">
+      {video or VIDEO}
       <div class="container">
         <h1>{title}</h1>
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>{crumb}</span></nav>
@@ -217,7 +234,7 @@ def form(button_label, heading_html, intro=""):
           </div>
           <div class="field">
             <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Enter your message here"></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Enter your message here"></textarea>
           </div>
           <div class="form-actions">
             <button type="submit" value="whatsapp" class="btn btn-primary">{button_label}</button>
@@ -419,7 +436,8 @@ home = head("GreenDots Construction",
     </div>
 
     <!-- Welcome + services -->
-    <section class="section" id="welcome">
+    <section class="section iso-bg" id="welcome">
+      <canvas class="iso-field" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Welcome</p>
@@ -451,20 +469,88 @@ home = head("GreenDots Construction",
     </section>
 
     <!-- Feature works -->
-    <section class="section section-tint" id="projects">
+    <section class="section section-tint dot-bg" id="projects">
+      <canvas class="dot-field" aria-hidden="true"></canvas>
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Our work</p>
           <h2>Feature works</h2>
-          <p>Tap any picture to enlarge it.</p>
+          <p>Showcasing our projects across every discipline. Tap any image to enlarge.</p>
         </div>
-        <div class="reveal">
-          {gallery([("images/projects/resort-entrance.jpg", "Construction: Resort entrance"),
-                    ("images/projects/resort-aerial.jpg", "Construction: Resort aerial view"),
-                    ("images/projects/rainbow-nagar-day.jpg", "Construction: Rainbow Nagar Apartment, day view"),
-                    ("images/projects/rainbow-nagar-night.jpg", "Construction: Rainbow Nagar Apartment, evening view")], "feature").replace('class="gallery"', 'class="gallery gallery-feature"')}
-        </div>
+      </div>
 
+      <div class="fw-showcase reveal" data-fw>
+        <div class="fw-stage" role="region" aria-roledescription="carousel" aria-label="Feature works by category">
+          <!-- Intro fanned Polaroid cards (only the 4 original Feature Works images) -->
+          <div class="fw-intro" aria-hidden="true">
+            <span class="fw-intro-word">Feature Works</span>
+            <div class="fw-fan">
+              <figure class="fw-polaroid" style="--r:-12deg;--tx:-34%;--ty:4%;--d:.05s"><img src="images/projects/resort-entrance.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid" style="--r:10deg;--tx:34%;--ty:6%;--d:.12s"><img src="images/projects/resort-aerial.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid" style="--r:-5deg;--tx:-12%;--ty:-4%;--d:.18s"><img src="images/projects/rainbow-nagar-day.jpg" alt="" loading="lazy" /></figure>
+              <figure class="fw-polaroid fw-polaroid-lead" style="--r:3deg;--tx:6%;--ty:0%;--d:.26s"><img src="images/projects/rainbow-nagar-night.jpg" alt="" /></figure>
+            </div>
+          </div>
+
+          <!-- Full-bleed category slides (ONLY the exact matching images from greendots.in) -->
+          <div class="fw-photos">
+            <div class="fw-photo is-active" data-fw-slide="0">
+              <div class="fw-cards" data-count="4" data-gallery="fw-all">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Building, Construction &amp; Renovate: Resort entrance" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/resort-aerial.jpg" alt="Construction: Resort aerial view" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-day.jpg" alt="Renovate: Rainbow Nagar Apartment, day view" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Interior Design, Building &amp; Construction: Rainbow Nagar Apartment, evening view" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="1">
+              <div class="fw-cards" data-count="1" data-gallery="fw-interior">
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Interior Design: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="2">
+              <div class="fw-cards" data-count="2" data-gallery="fw-building">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Building: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Building: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="3">
+              <div class="fw-cards" data-count="3" data-gallery="fw-construction">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Construction: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/resort-aerial.jpg" alt="Construction: Resort aerial view" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-night.jpg" alt="Construction: Rainbow Nagar Apartment, evening view" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="fw-photo" data-fw-slide="4">
+              <div class="fw-cards" data-count="2" data-gallery="fw-renovate">
+                <button type="button" class="fw-card"><img src="images/projects/resort-entrance.jpg" alt="Renovate: Resort entrance" loading="lazy" /></button>
+                <button type="button" class="fw-card"><img src="images/projects/rainbow-nagar-day.jpg" alt="Renovate: Rainbow Nagar Apartment, day view" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vertical fluted-glass curtain overlay -->
+          <div class="fw-flutes" aria-hidden="true"></div>
+          <div class="fw-scrim" aria-hidden="true"></div>
+
+          <!-- Right vertical elevator pill indicator -->
+          <div class="fw-elevator" aria-label="Category quick selector">
+            <button type="button" class="fw-elv is-active" data-fw-idx="0" aria-label="All Projects" title="All Projects"><span>01</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="1" aria-label="Interior Design" title="Interior Design"><span>02</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="2" aria-label="Building" title="Building"><span>03</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="3" aria-label="Construction" title="Construction"><span>04</span></button>
+            <button type="button" class="fw-elv" data-fw-idx="4" aria-label="Renovate" title="Renovate"><span>05</span></button>
+          </div>
+
+          <!-- Bottom-left masked display title + subtitle -->
+          <div class="fw-caption" aria-live="polite">
+            <span class="fw-kicker"><span class="fw-kicker-text">01 · 4 Projects</span></span>
+            <h3 class="fw-title"><span class="fw-title-text">All Projects</span></h3>
+            <p class="fw-sub"><span class="fw-sub-text">Complete portfolio across residences, resorts, interiors &amp; renovations.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
         <div class="projects">
           <a class="project reveal" href="rainbow-site.html">
             <div class="project-img">
@@ -474,7 +560,6 @@ home = head("GreenDots Construction",
             <div class="project-body">
               <h3>Rainbow Nagar Apartment</h3>
               <p>Rainbow Nagar, Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
           <a class="project reveal" href="resort.html">
@@ -485,7 +570,6 @@ home = head("GreenDots Construction",
             <div class="project-body">
               <h3>Resort</h3>
               <p>Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
           <a class="project reveal" href="petrolbunk.html">
@@ -496,7 +580,6 @@ home = head("GreenDots Construction",
             <div class="project-body">
               <h3>Lawspet Petrol Bunk</h3>
               <p>Lawspet, Puducherry · 18 Months</p>
-              <span class="link">View project →</span>
             </div>
           </a>
         </div>
@@ -513,9 +596,9 @@ home = head("GreenDots Construction",
             <p>At GreenDots, we bring decades of experience and a commitment to quality in every project. Our focus on innovative design, timely delivery, and exceptional craftsmanship ensures that your vision becomes a reality. With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
           </div>
           <ol class="why-points">
-            <li class="reveal"><span>1</span><div class="icon" aria-hidden="true">{icon("check")}</div><strong>We Are Good</strong></li>
-            <li class="reveal"><span>2</span><div class="icon" aria-hidden="true">{icon("headset")}</div><strong>24/7 Support</strong></li>
-            <li class="reveal"><span>3</span><div class="icon" aria-hidden="true">{icon("award")}</div><strong>Awards Winning</strong></li>
+            <li class="reveal"><strong>We Are Good</strong></li>
+            <li class="reveal"><strong>24/7 Support</strong></li>
+            <li class="reveal"><strong>Awards Winning</strong></li>
           </ol>
         </div>
         <ul class="steps">
@@ -579,23 +662,37 @@ about = head("About Us | GreenDots Construction",
 
     <section class="section">
       <div class="container">
-        <div class="tabs reveal">
-          <div class="tab-list" role="tablist" aria-label="About GreenDots">
-            <button role="tab" id="tab-why" aria-controls="panel-why" aria-selected="true">Why choose us</button>
-            <button role="tab" id="tab-mission" aria-controls="panel-mission" aria-selected="false" tabindex="-1">Our mission</button>
-            <button role="tab" id="tab-vision" aria-controls="panel-vision" aria-selected="false" tabindex="-1">Our vision</button>
+        <div class="pop-wrap" data-popseq>
+          <div class="pop-stage">
+          <article class="pop-card" id="why-card" style="--i:0">
+            <div class="pop-body">
+              <h3><mark class="hl">Why choose us</mark></h3>
+              <p>With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
+            </div>
+          </article>
+          <article class="pop-card" id="mission-card" style="--i:1">
+            <div class="pop-body">
+              <h3><mark class="hl">Our mission</mark></h3>
+              <p>At GreenDots, our mission is to create sustainable, high-quality living spaces that enhance the lives of our residents. We are dedicated to building with integrity, innovation, and a focus on environmental responsibility.</p>
+            </div>
+          </article>
+          <article class="pop-card" id="vision-card" style="--i:2">
+            <div class="pop-body">
+              <h3><mark class="hl">Our vision</mark></h3>
+              <p>Our vision at GreenDots is to be a leader in the construction industry, setting new standards for quality and sustainability. We aspire to build communities that inspire and endure, leaving a positive legacy for future generations.</p>
+            </div>
+          </article>
           </div>
-          <div class="tab-panel" role="tabpanel" id="panel-why" aria-labelledby="tab-why">
-            <img src="images/projects/rainbow-nagar-night.jpg" alt="Rainbow Nagar Apartment at night" loading="lazy" />
-            <p>With a strong foundation in customer satisfaction, we build not just apartments, but trust and lasting relationships. Choose GreenDots for a seamless construction experience that exceeds your expectations.</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-mission" aria-labelledby="tab-mission" hidden>
-            <img src="images/projects/resort-roof-plan.jpg" alt="Resort roof plan" loading="lazy" />
-            <p>At GreenDots, our mission is to create sustainable, high-quality living spaces that enhance the lives of our residents. We are dedicated to building with integrity, innovation, and a focus on environmental responsibility.</p>
-          </div>
-          <div class="tab-panel" role="tabpanel" id="panel-vision" aria-labelledby="tab-vision" hidden>
-            <img src="images/projects/rainbow-nagar-night.jpg" alt="Rainbow Nagar Apartment" loading="lazy" />
-            <p>Our vision at GreenDots is to be a leader in the construction industry, setting new standards for quality and sustainability. We aspire to build communities that inspire and endure, leaving a positive legacy for future generations.</p>
+          <div class="pop-nav" aria-label="Why choose us, our mission and our vision">
+            <button type="button" class="pop-tab" data-go="0" aria-controls="why-card" aria-pressed="true">
+              <span class="pop-tab-num">01</span><span class="pop-tab-label">Why choose us</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="pop-tab" data-go="1" aria-controls="mission-card" aria-pressed="false">
+              <span class="pop-tab-num">02</span><span class="pop-tab-label">Our mission</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="pop-tab" data-go="2" aria-controls="vision-card" aria-pressed="false">
+              <span class="pop-tab-num">03</span><span class="pop-tab-label">Our vision</span><i class="pop-tab-bar" aria-hidden="true"></i>
+            </button>
           </div>
         </div>
       </div>
@@ -787,14 +884,17 @@ svc = [
     ("images/services/renovation.jpg", "Kitchen renovation", "hammer", "Renovations",
      "GreenDots specializes in Renovations that revitalize and transform existing spaces, ensuring they meet modern standards and aesthetics. We provide tailored solutions to upgrade your property while maintaining its unique character."),
 ]
-scards = "\n".join(f'''          <article class="card card-photo reveal">
-            <img class="card-img" src="{img}" alt="{alt}" loading="lazy" />
+scards = "\n".join(f'''          <article class="card card-photo svc-card reveal" style="--i:{k}">
+            <div class="svc-media">
+              <img class="card-img" src="{img}" alt="{alt}" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">0{k + 1}</span>
+            </div>
             <div class="card-body">
-              <div class="icon" aria-hidden="true">{icon(ic)}</div>
+              <div class="icon" aria-hidden="true">{icon(ic).replace("<path ", '<path pathLength="1" ')}</div>
               <h3>{title}</h3>
               <p>{text}</p>
             </div>
-          </article>''' for img, alt, ic, title, text in svc)
+          </article>''' for k, (img, alt, ic, title, text) in enumerate(svc))
 services = head("Our Services | GreenDots Construction",
                 "JV Construction, Turnkey Construction, Interior Designs and Renovations by GreenDots, Puducherry.",
                 "service_main.html") + header("services") + banner("Our Services", "Services") + f'''
@@ -805,7 +905,7 @@ services = head("Our Services | GreenDots Construction",
           <h2>GreenDots Services</h2>
           <p>At GreenDots, we offer a comprehensive range of construction and design services tailored to meet diverse project needs.</p>
         </div>
-        <div class="cards cards-2">
+        <div class="cards cards-4 svc-grid" data-svc>
 {scards}
         </div>
       </div>
@@ -816,9 +916,11 @@ write("service_main.html", services)
 
 # ------------------------------------------------------------------ PROJECT PAGES
 def project_page(file, key, title, h1, rows, body, extra, desc):
-    return head(f"{title} | GreenDots Construction", desc, file) + header(key) + banner("Project Details", "Site") + f'''
+    return head(f"{title} | GreenDots Construction", desc, file) + header(key) + banner(title, f'<a href="index.html#projects">Projects</a><span aria-hidden="true">/</span><span>{title}</span>',
+                                                                      banner_video(PROJECT_VIDEOS[key]) if key in PROJECT_VIDEOS else None) + f'''
     <section class="section">
       <div class="container">
+        <div class="project-panel-bar"><a class="project-close" href="index.html#projects">← Back to Projects</a></div>
         <div class="section-head reveal">
           <p class="eyebrow">Project Details</p>
           <h2>{h1}</h2>
@@ -936,11 +1038,6 @@ contact = head("Contact | GreenDots Construction",
           </ul>
         </div>
       </div>
-      <div class="container">
-        <iframe class="map reveal" title="GreenDots Construction on Google Maps"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15613.70725663606!2d79.79137569665907!3d11.94492343958133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53616d0df2d9e5%3A0x3e6ab8d7eef38555!2sVignesh%20Nissan!5e0!3m2!1sen!2sin!4v1722862891926!5m2!1sen!2sin"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
     </section>
 ''' + FOOTER
 write("contact.html", contact)
@@ -973,21 +1070,32 @@ page = (home[:main_start]
         + block("verticals", body_of("ourvertical.html"))
         + block("services", body_of("service_main.html"))
         + part_projects.replace('id="projects"', 'id="feature-works"').replace("    <!-- Feature works -->\n", "    <!-- Projects -->\n    <div id=\"projects\" class=\"anchor-block\">\n", 1) + "    </div>\n"
-        + block("rainbow", body_of("rainbow-site.html"))
-        + block("resort", body_of("resort.html"), " section-tint")
-        + block("petrol", body_of("petrolbunk.html"))
         + part_why
         + block("contact", body_of("contact.html"), " section-tint")
         + FOOTER)
 
-# every link that pointed to another page now jumps to its section
+# every link that pointed to another page now jumps to its section on index.html (except dedicated project pages)
 for old, new in (('href="index.html#projects"', 'href="#projects"'), ('href="index.html"', 'href="#home"'),
                  ('href="aboutus.html"', 'href="#about"'), ('href="ourvertical.html"', 'href="#verticals"'),
-                 ('href="service_main.html"', 'href="#services"'), ('href="rainbow-site.html"', 'href="#rainbow"'),
-                 ('href="resort.html"', 'href="#resort"'), ('href="petrolbunk.html"', 'href="#petrol"'),
-                 ('href="contact.html"', 'href="#contact"')):
+                 ('href="service_main.html"', 'href="#services"'), ('href="contact.html"', 'href="#contact"')):
     page = page.replace(old, new)
 page = page.replace('<a href="#home" class="brand"', '<a href="#home" class="brand"')
 
 (ROOT / "index.html").write_text(page, encoding="utf-8")
 print("wrote index.html (single page)")
+
+# Write dedicated project detail pages so clicking any project card opens its own page
+for pname in ("rainbow-site.html", "resort.html", "petrolbunk.html"):
+    sub = PAGES[pname]
+    for old, new in (('href="#home"', 'href="index.html#home"'),
+                     ('href="#about"', 'href="index.html#about"'),
+                     ('href="#services"', 'href="index.html#services"'),
+                     ('href="#projects"', 'href="index.html#projects" class="active" aria-current="page"'),
+                     ('href="#contact"', 'href="index.html#contact"'),
+                     ('href="aboutus.html"', 'href="index.html#about"'),
+                     ('href="ourvertical.html"', 'href="index.html#verticals"'),
+                     ('href="service_main.html"', 'href="index.html#services"'),
+                     ('href="contact.html"', 'href="index.html#contact"')):
+        sub = sub.replace(old, new)
+    (ROOT / pname).write_text(sub, encoding="utf-8")
+    print(f"wrote {pname}")
