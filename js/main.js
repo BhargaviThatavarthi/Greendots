@@ -29,16 +29,16 @@
       document.body.appendChild(fly);
       var mid = "translate(" + dx + "px," + dy + "px) scale(" + big + ")";
       var anim = fly.animate([
-        { transform: "translate(" + dx + "px," + dy + "px) scale(" + big * .8 + ")", opacity: 0, offset: 0, easing: "cubic-bezier(.22,1,.36,1)" },
-        { transform: mid, opacity: 1, offset: .28 },
-        { transform: mid, opacity: 1, offset: .5, easing: "cubic-bezier(.65,0,.25,1)" },
+        { transform: "translate(" + dx + "px," + dy + "px) scale(" + big * .85 + ")", opacity: 0, offset: 0, easing: "cubic-bezier(.22,1,.36,1)" },
+        { transform: mid, opacity: 1, offset: .25 },
+        { transform: mid, opacity: 1, offset: .35, easing: "cubic-bezier(.6,0,.2,1)" },
         { transform: "none", opacity: 1, offset: 1 }
-      ], { duration: 2100, fill: "both" });
-      setTimeout(function () { root.classList.add("logo-intro-out"); }, 1100);   // cover fades while the logo flies
+      ], { duration: 1100, fill: "both" });
+      setTimeout(function () { root.classList.add("logo-intro-out"); }, 380);    // cover fades while the logo flies
       anim.onfinish = finish;
     }
     if (logo.complete) run(); else { logo.addEventListener("load", run); logo.addEventListener("error", finish); }
-    setTimeout(finish, 2800);   // safety net: never leave the cover up (the intro itself takes 2.1s)
+    setTimeout(finish, 1700);   // safety net: never leave the cover up (the intro itself takes 1.1s)
   })();
 
   // ---------- Header shadow ----------
