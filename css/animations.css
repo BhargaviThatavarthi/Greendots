@@ -78,14 +78,14 @@
 @keyframes fill { to { transform: scaleX(1); } }
 
 /* ---------- Marquee band ---------- */
-.marquee { overflow: hidden; background: var(--green-800); color: #e6f4ea; padding: 1.1rem 0; }
+.marquee { overflow: hidden; background: var(--green-800); color: #e6f4ea; padding: .55rem 0; }
 .marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 .marquee-track span {
-  font-family: var(--font-head); font-weight: 700; font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-family: var(--font-head); font-weight: 700; font-size: clamp(.9rem, 1.2vw, 1.05rem);
   white-space: nowrap; padding-right: 2.4rem; display: inline-flex; align-items: center; gap: 2.4rem;
 }
-.marquee-track span::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #a3e635; }
+.marquee-track span::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a3e635; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ---------- Image wipe reveal ---------- */

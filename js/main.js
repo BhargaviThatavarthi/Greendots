@@ -279,90 +279,79 @@
       form.reset();
     });
   });
-  /* ---------- Our Verticals: pinned scroll scene ---------- */
-  document.querySelectorAll("[data-zetr]").forEach(function (scene) {
-    var stage = scene.querySelector(".zetr-stage");
-    var frames = Array.prototype.slice.call(scene.querySelectorAll(".zetr-frame"));
-    var items = Array.prototype.slice.call(scene.querySelectorAll(".zetr-data li"));
-    var labels = {};
-    scene.querySelectorAll("[data-k]").forEach(function (el) { labels[el.getAttribute("data-k")] = el; });
-    var bar = scene.querySelector(".zetr-bar");
-    var count = scene.querySelector(".zetr-count b");
-    var n = frames.length;
+  /* ---------- Our Verticals: pick a company group, its drawing sketches itself ---------- */
+  document.querySelectorAll("[data-verts]").forEach(function (root) {
+    var list = root.querySelector(".verts-tabs");
+    var tabs = Array.prototype.slice.call(root.querySelectorAll(".verts-tab"));
+    var panels = Array.prototype.slice.call(root.querySelectorAll(".verts-panel"));
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+";
-    var current = -1, ticking = false;
+    var current = 0, started = false, onScreen = false, hovering = false, focused = false;
 
-    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-
-    // letters run through random glyphs, then settle from left to right
-    function scramble(el, text) {
-      clearInterval(el._zt);
-      if (reduce) { el.textContent = text; return; }
-      var frame = 0, total = 16;
-      el.classList.add("is-scrambling");
-      el._zt = setInterval(function () {
-        frame++;
-        var settled = Math.floor(text.length * frame / total);
-        var out = "";
-        for (var i = 0; i < text.length; i++) {
-          var ch = text.charAt(i);
-          out += (i < settled || ch === " " || ch === "·") ? ch : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
-        }
-        el.textContent = out;
-        if (frame >= total) { clearInterval(el._zt); el.textContent = text; el.classList.remove("is-scrambling"); }
-      }, 34);
-    }
-
-    function setLabels(i) {
-      if (i === current) return;
-      current = i;
-      var d = items[i].dataset;
-      scramble(labels.title, d.title);
-      scramble(labels.names, d.names);
-      scramble(labels.desc, d.desc);
-      scramble(labels.cat, d.cat);
-      if (count) count.textContent = (i < 9 ? "0" : "") + (i + 1);
-    }
-
-    function render() {
-      ticking = false;
-      var r = scene.getBoundingClientRect();
-      var run = scene.offsetHeight - stage.offsetHeight;
-      var p = run > 0 ? clamp(-r.top / run, 0, 1) : 0;
-      var f = p * (n - 1);
-      var i = Math.min(Math.floor(f), n - 2);
-      var t = f - i;
-      // each project holds for a moment, then hands over to the next
-      var q = i + ease(clamp((t - .3) / .7, 0, 1));
-      var vh = window.innerHeight;
-
-      frames.forEach(function (fr, k) {
-        var d = q - k, tf, op = 1, fl = "none";
-        if (d <= -1) { op = 0; tf = "translate(-50%, " + (-50 + 0) + "%) translateY(" + (.8 * vh) + "px) scale(.78)"; }
-        else if (d < 0) {                       // entering from below, growing
-          var u = d + 1;
-          tf = "translate(-50%, -50%) translateY(" + ((1 - u) * .75 * vh) + "px) scale(" + (.78 + .22 * u) + ")";
-        } else if (d < 1) {                     // zooming in and fading under the next one
-          tf = "translate(-50%, -50%) translateY(" + (-d * .05 * vh) + "px) scale(" + (1 + .45 * d) + ")";
-          fl = "brightness(" + (1 - .6 * d) + ")";
-          op = d > .75 ? 1 - (d - .75) / .25 : 1;
-        } else { op = 0; tf = "translate(-50%, -50%) scale(1.45)"; }
-        fr.style.transform = tf;
-        fr.style.opacity = op;
-        fr.style.filter = fl;
-        fr.style.zIndex = 1 + k;
+    // Prepare the drawings: every line gets length 1 and its own start time
+    panels.forEach(function (panel) {
+      var shapes = panel.querySelectorAll(".verts-art svg > *");
+      var step = Math.min(0.09, 1.4 / shapes.length);
+      shapes.forEach(function (el, i) {
+        if (el.hasAttribute("stroke-dasharray")) el.classList.add("is-dashed");
+        else el.setAttribute("pathLength", "1");
+        el.style.setProperty("--d", (i * step).toFixed(2) + "s");
       });
+    });
 
-      setLabels(clamp(Math.round(q), 0, n - 1));
-      if (bar) bar.style.setProperty("--zp", (q / (n - 1)).toFixed(3));
+    function show(i) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (tab, k) {
+        var on = k === current;
+        tab.classList.toggle("active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        panels[k].classList.toggle("active", on);
+        // the outgoing drawing stays complete while it fades away
+        panels[k].classList.toggle("drawing", on);
+      });
+      // keep the active pill in view on small screens (scrolls the row, not the page)
+      if (list.scrollWidth > list.clientWidth) {
+        var tab = tabs[current];
+        list.scrollTo({ left: tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      }
     }
+    function updatePause() { root.classList.toggle("is-paused", !onScreen || hovering || focused); }
+    function stopAuto() { root.classList.remove("is-auto"); }
 
-    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    render();
+    tabs.forEach(function (tab, i) {
+      tab.tabIndex = i === 0 ? 0 : -1;
+      // Once a visitor chooses for themselves, stop moving on automatically
+      tab.addEventListener("click", function () { stopAuto(); if (i !== current) show(i); });
+      tab.querySelector(".verts-progress").addEventListener("animationend", function () { show(current + 1); });
+    });
+    list.addEventListener("keydown", function (e) {
+      var to = { ArrowDown: current + 1, ArrowRight: current + 1, ArrowUp: current - 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      stopAuto();
+      show(to);
+      tabs[current].focus();
+    });
+
+    var body = root.querySelector(".verts-body");
+    body.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; updatePause(); } });
+    body.addEventListener("pointerleave", function () { hovering = false; updatePause(); });
+    list.addEventListener("focusin", function (e) { focused = e.target.matches(":focus-visible"); updatePause(); });
+    list.addEventListener("focusout", function () { focused = false; updatePause(); });
+
+    function enter() {
+      if (started) return;
+      started = true;
+      if (!reduce) root.classList.add("is-auto");
+      show(current);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        updatePause();
+        if (onScreen) enter();
+      }, { threshold: 0.35 }).observe(body);
+    } else { onScreen = true; enter(); }
   });
 
 })();

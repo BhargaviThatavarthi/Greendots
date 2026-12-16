@@ -69,8 +69,8 @@ def head(title, description, path, preload=None):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/animations.css?v=9" />
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -173,15 +173,15 @@ FOOTER = f'''  </main>
     <button type="button" class="lb-next" aria-label="Next photo">›</button>
   </div>
 
-  <script src="js/animations.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/animations.js?v=6" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
 '''
 
 VIDEO = '''<video class="hero-bg" autoplay muted loop playsinline preload="auto"
-        poster="video/greendots-hero-poster.jpg" aria-hidden="true" tabindex="-1">
-        <source src="video/greendots-hero.mp4" type="video/mp4" />
+        poster="video/greendots-hero-wide-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="video/greendots-hero-wide.mp4" type="video/mp4" />
       </video>
       <div class="hero-shade" aria-hidden="true"></div>'''
 
@@ -383,7 +383,7 @@ def process_stepper():
 # ------------------------------------------------------------------ HOME
 home = head("GreenDots Construction",
             "Welcome to GreenDots Construction - We build your dream homes with quality and care.",
-            "", "video/greendots-hero-poster.jpg") + header("home") + f'''    <!-- Hero: the two messages from the original home-page slider -->
+            "", "video/greendots-hero-wide-poster.jpg") + header("home") + f'''    <!-- Hero: the two messages from the original home-page slider -->
     <section class="hero hero-video">
       {VIDEO}
       <div class="container hero-inner">
@@ -405,7 +405,6 @@ home = head("GreenDots Construction",
           </div>
         </div>
       </div>
-      <a href="#welcome" class="scroll-cue" aria-label="Scroll down"><span></span></a>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -736,52 +735,45 @@ VART = {
       <path d="M186 146h28" stroke="{_G}" stroke-width="2.2"/>
     </svg>""",
 }
-_AR = ["1.42", ".82", "1.25", "1.5", ".86", "1.32", "1.46"]
-_W = ["560px", "360px", "500px", "600px", "380px", "540px", "580px"]
-
-
-def zetr_scene():
-    n = len(verticals)
-    frames = "\n".join(
-        f'            <figure class="zetr-frame" style="--ar:{_AR[k]};--w:{_W[k]}">{VART[ic]}</figure>'
-        for k, (ic, title, names, desc) in enumerate(verticals))
-    rows = []
-    for ic, title, names, desc in verticals:
-        cat = title.split()[0].replace("&amp;", "").strip()
-        extra = f". {desc}" if desc else ""
-        rows.append(f'        <li data-title="{title}" data-names="{" · ".join(names)}" data-desc="{desc or "—"}" data-cat="{cat}">'
-                    f'<strong>{title}</strong> — {", ".join(names)}{extra}</li>')
-    data = "\n".join(rows)
-    return f'''    <section class="zetr" data-zetr style="--n:{n}" aria-labelledby="zetr-heading">
-      <div class="zetr-stage">
-        <div class="container zetr-top">
-          <p class="zetr-eyebrow"><span aria-hidden="true">&lsaquo;</span> Our Vertical</p>
-          <h2 id="zetr-heading" class="zetr-heading">Our Verticals</h2>
-          <p class="zetr-count" aria-hidden="true"><b>01</b> / {n:02d}</p>
-        </div>
-        <div class="container">
-          <div class="zetr-screen" aria-hidden="true">
-{frames}
-            <div class="zetr-labels">
-              <span class="zetr-title" data-k="title"></span>
-              <span class="zetr-tag" data-k="names"></span>
-              <span class="zetr-tag zetr-desc" data-k="desc"></span>
-              <span class="zetr-bar"><i></i></span>
-              <span class="zetr-tag zetr-cat" data-k="cat"></span>
+def verticals_section():
+    tabs, panels = [], []
+    for k, (ic, title, names, desc) in enumerate(verticals):
+        on = k == 0
+        tabs.append(f'''          <button class="verts-tab{" active" if on else ""}" type="button" role="tab" id="vert-tab-{k + 1}" aria-controls="vert-{k + 1}" aria-selected="{"true" if on else "false"}">
+            <span class="verts-num" aria-hidden="true">{k + 1:02d}</span><span>{title}</span><i class="verts-progress" aria-hidden="true"></i>
+          </button>''')
+        companies = "".join(f"<li>{name}</li>" for name in names)
+        about = f'\n              <p>{desc}</p>' if desc else ""
+        panels.append(f'''          <article class="verts-panel{" active" if on else ""}" role="tabpanel" id="vert-{k + 1}" aria-labelledby="vert-tab-{k + 1}">
+            <div class="verts-art" aria-hidden="true">{VART[ic]}</div>
+            <div class="verts-info">
+              <h3>{title}</h3>
+              <ul>{companies}</ul>{about}
             </div>
-          </div>
+          </article>''')
+    tabs, panels = "\n".join(tabs), "\n".join(panels)
+    return f'''    <section class="section verts" data-verts aria-labelledby="verts-heading">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Vertical</p>
+          <h2 id="verts-heading">Our Verticals</h2>
+        </div>
+        <div class="verts-body reveal">
+        <div class="verts-tabs" role="tablist" aria-label="Our verticals">
+{tabs}
+        </div>
+        <div class="verts-stage">
+{panels}
+        </div>
         </div>
       </div>
-      <ol class="zetr-data visually-hidden">
-{data}
-      </ol>
     </section>
 '''
 
 
 vert = head("Our Verticals | GreenDots Construction",
             "The group of companies behind GreenDots: automobile, hospitality, trading, entertainment, real estate, sports and import industries.",
-            "ourvertical.html") + header("verticals") + banner("About Us", "Our Vertical") + zetr_scene() + FOOTER
+            "ourvertical.html") + header("verticals") + banner("About Us", "Our Vertical") + verticals_section() + FOOTER
 write("ourvertical.html", vert)
 
 # ------------------------------------------------------------------ SERVICES
@@ -993,7 +985,7 @@ for old, new in (('href="index.html#projects"', 'href="#projects"'), ('href="ind
                  ('href="aboutus.html"', 'href="#about"'), ('href="ourvertical.html"', 'href="#verticals"'),
                  ('href="service_main.html"', 'href="#services"'), ('href="rainbow-site.html"', 'href="#rainbow"'),
                  ('href="resort.html"', 'href="#resort"'), ('href="petrolbunk.html"', 'href="#petrol"'),
-                 ('href="contact.html"', 'href="#contact"'), ('href="#welcome" class="scroll-cue"', 'href="#welcome" class="scroll-cue"')):
+                 ('href="contact.html"', 'href="#contact"')):
     page = page.replace(old, new)
 page = page.replace('<a href="#home" class="brand"', '<a href="#home" class="brand"')
 
